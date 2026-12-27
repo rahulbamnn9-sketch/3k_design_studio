@@ -4,26 +4,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="3K Design Studio - Architecture and creative spaces.">
-<title>3K Design Studio | Architecture</title>
+<meta name="description" content="3K Design Studio - Modern architecture, residential planning, 3D elevation and interior design.">
+<meta name="theme-color" content="#111111">
+<title>3K Design Studio | Architecture & Design</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:'DM Sans',sans-serif;color:#222;background:#f8f7f4}
+a{text-decoration:none;color:inherit}
+img{width:100%;display:block;object-fit:cover}
+.header{height:80px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#111;color:white;position:sticky;top:0;z-index:100}
+.logo{font-size:19px;font-weight:700;letter-spacing:2px}
+.logo span{color:#c6a77a}
+nav{display:flex;gap:35px}
+nav a{font-size:13px;color:#ddd;transition:.3s}
+nav a:hover{color:#c6a77a}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:27px}
+.hero{min-height:650px;background:#111;color:white;position:relative;display:flex;align-items:center;padding:80px 8%;overflow:hidden}
+.hero-image{position:absolute;right:0;top:0;width:53%;height:100%;opacity:.55}
+.hero-image img{height:100%;object-fit:cover}
+.hero-content{position:relative;z-index:2;max-width:650px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#c6a77a;font-weight:600;margin-bottom:25px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(45px,6vw,78px);line-height:1.12;font-weight:400;margin-bottom:25px}
+.hero h1 span{color:#c6a77a}
+.hero-text{color:#ccc;font-size:15px;line-height:1.9;max-width:430px;margin-bottom:35px}
+.main-btn{display:inline-block;background:#c6a77a;color:#111;padding:16px 27px;font-size:11px;letter-spacing:1.5px;font-weight:700;transition:.3s}
+.main-btn:hover{background:white;transform:translateY(-3px)}
+.hero-bottom{position:absolute;bottom:25px;left:8%;right:8%;display:flex;justify-content:space-between;color:#aaa;font-size:10px;letter-spacing:2px}
+.section{padding:110px 9%}
+.section-label{font-size:11px;letter-spacing:2px;color:#a68a64;border-bottom:1px solid #ddd;padding-bottom:18px;margin-bottom:65px}
+.about-content{max-width:850px;margin:auto}
+.about h2,.contact h2{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,55px);font-weight:400;line-height:1.3;margin-bottom:25px}
+.about-content>p:last-child{font-size:15px;color:#777;line-height:2;max-width:650px}
+.services{background:#eeece7}
+.section-heading{text-align:center;margin-bottom:55px}
+.section-heading h2,.project-heading h2{font-family:'Playfair Display',serif;font-size:48px;font-weight:400}
+.section-heading p,.project-heading p{font-size:13px;color:#888;margin-top:12px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service-card{background:#f8f7f4;padding:40px 28px;min-height:220px;border-bottom:2px solid transparent;transition:.3s}
+.service-card:hover{border-color:#c6a77a;transform:translateY(-5px)}
+.service-number{font-size:12px;color:#c6a77a;letter-spacing:2px}
+.service-card h3{font-family:'Playfair Display',serif;font-size:25px;font-weight:400;margin:25px 0 12px}
+.service-card p{font-size:13px;color:#777;line-height:1.8}
+.projects{background:#f8f7f4}
+.project-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:45px}
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 25px}
+.project-card{background:white;overflow:hidden}
+.project-card img{height:330px;transition:.5s}
+.project-card:hover img{transform:scale(1.04)}
+.project-info{padding:25px}
+.project-info h3{font-family:'Playfair Display',serif;font-size:25px;font-weight:400}
+.project-info p{font-size:10px;letter-spacing:2px;color:#999;margin:12px 0 20px}
+.project-link{font-size:10px;letter-spacing:1px;font-weight:700;color:#a68a64}
+.project-link:hover{color:#111}
+.statement{background:#171717;color:white;text-align:center;padding:110px 20px}
+.statement p{font-size:11px;color:#c6a77a;letter-spacing:3px;margin-bottom:25px}
+.statement h2{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(35px,5vw,60px);line-height:1.3}
+.contact{background:#eeece7}
+.contact-content{max-width:750px;margin:auto}
+.contact-content>p:not(.eyebrow){color:#777;font-size:14px;line-height:1.9;margin-bottom:30px}
+.contact-buttons{display:flex;gap:15px;flex-wrap:wrap}
+.whatsapp-btn{display:inline-block;padding:15px 27px;border:1px solid #222;font-size:11px;letter-spacing:1.5px;font-weight:700;transition:.3s}
+.whatsapp-btn:hover{background:#222;color:white}
+.contact-details{margin-top:45px;display:flex;gap:40px;flex-wrap:wrap}
+.contact-details p{font-size:13px;color:#777;line-height:2}
+.contact-details strong{color:#222}
+.floating-whatsapp{position:fixed;bottom:22px;right:20px;background:#238b57;color:white;padding:14px 20px;border-radius:30px;font-size:12px;font-weight:700;z-index:90;box-shadow:0 4px 20px #0003}
+.footer{background:#111;color:white;padding:55px 8%;text-align:center}
+.footer p{font-size:12px;color:#999;margin-top:15px}
+.footer .logo{display:inline-block}
+
+@media(max-width:768px){
+.header{height:70px;padding:0 6%}
+.logo{font-size:15px}
+.menu-btn{display:block}
+nav{display:none;position:absolute;top:70px;left:0;width:100%;background:#111;padding:25px;flex-direction:column;gap:22px}
+nav.active{display:flex}
+.hero{min-height:650px;padding:80px 7%;align-items:center}
+.hero-image{width:100%;opacity:.25}
+.hero h1{font-size:47px}
+.hero-bottom{font-size:8px;letter-spacing:1px}
+.section{padding:75px 7%}
+.section-label{margin-bottom:45px}
+.service-grid{grid-template-columns:1fr}
+.project-heading{display:block}
+.project-heading h2{font-size:38px}
+.project-grid{grid-template-columns:1fr;gap:25px}
+.project-card img{height:260px}
+.about h2,.contact h2{font-size:38px}
+.statement{padding:80px 20px}
+.contact-details{gap:20px}
+}
+</style>
 </head>
 
 <body>
 
 <header class="header">
 <a href="#home" class="logo">3K<span>.</span> DESIGN STUDIO</a>
-
-<button class="menu-btn" id="menuBtn">☰</button>
-
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
 <nav id="nav">
 <a href="#home">Home</a>
 <a href="#about">About</a>
+<a href="#services">Services</a>
 <a href="#projects">Projects</a>
 <a href="#contact">Contact</a>
 </nav>
@@ -32,63 +120,63 @@
 <main>
 
 <section class="hero" id="home">
-
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600" alt="Modern architectural home">
+</div>
 <div class="hero-content">
 <p class="eyebrow">ARCHITECTURE & DESIGN STUDIO</p>
-
-<h1>Designing spaces.<br>
-<span>Creating experiences.</span></h1>
-
-<p class="hero-text">
-We design modern architectural spaces
-that combine beauty, creativity and functionality.
-</p>
-
+<h1>Designing spaces.<br><span>Creating experiences.</span></h1>
+<p class="hero-text">We design modern architectural spaces that combine beauty, creativity and functionality.</p>
 <a href="#projects" class="main-btn">EXPLORE OUR WORK ↗</a>
 </div>
-
-<div class="hero-image">
-<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600"
-alt="Modern architecture">
-</div>
-
 <div class="hero-bottom">
 <span>3K DESIGN STUDIO</span>
 <span>MODERN · MINIMAL · TIMELESS</span>
 </div>
-
 </section>
 
-
 <section class="about section" id="about">
-
 <div class="section-label">01 / ABOUT US</div>
-
 <div class="about-content">
-
 <p class="eyebrow">WHO WE ARE</p>
-
 <h2>Architecture is not just about buildings. It's about how we experience spaces.</h2>
-
-<p>
-3K Design Studio focuses on creating thoughtful,
-modern and functional architectural spaces.
-We believe in simplicity, creativity and timeless design.
-</p>
-
+<p>3K Design Studio focuses on creating thoughtful, modern and functional architectural spaces. We believe in simplicity, creativity and timeless design.</p>
 </div>
 </section>
 
+<section class="services section" id="services">
+<div class="section-label">02 / WHAT WE DO</div>
+<div class="section-heading">
+<h2>Our Services</h2>
+<p>Thoughtful design for every space.</p>
+</div>
+<div class="service-grid">
+<div class="service-card">
+<span class="service-number">01 / PLAN</span>
+<h3>2D Floor Planning</h3>
+<p>Smart and functional layouts designed around your lifestyle and space requirements.</p>
+</div>
+<div class="service-card">
+<span class="service-number">02 / VISUALIZE</span>
+<h3>3D Elevation</h3>
+<p>Visualize your dream home with modern exterior concepts and detailed 3D designs.</p>
+</div>
+<div class="service-card">
+<span class="service-number">03 / INTERIOR</span>
+<h3>Interior Design</h3>
+<p>Beautiful and practical interiors that bring comfort, character and style together.</p>
+</div>
+</div>
+</section>
 
 <section class="projects section" id="projects">
-
-<div class="section-label">02 / OUR PORTFOLIO</div>
-
+<div class="section-label">03 / OUR PORTFOLIO</div>
 <div class="project-heading">
+<div>
 <h2>Selected Projects</h2>
 <p>Explore our architectural inspiration.</p>
 </div>
-
+</div>
 <div class="project-grid">
 
 <article class="project-card">
@@ -101,7 +189,7 @@ We believe in simplicity, creativity and timeless design.
 </article>
 
 <article class="project-card">
-<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200" alt="Minimal architecture">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200" alt="Minimal living">
 <div class="project-info">
 <h3>Minimal Living</h3>
 <p>CONTEMPORARY DESIGN</p>
@@ -119,7 +207,7 @@ We believe in simplicity, creativity and timeless design.
 </article>
 
 <article class="project-card">
-<img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200" alt="Elegant architecture">
+<img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=1200" alt="Elegant spaces">
 <div class="project-info">
 <h3>Elegant Spaces</h3>
 <p>ARCHITECTURAL DESIGN</p>
@@ -130,49 +218,31 @@ We believe in simplicity, creativity and timeless design.
 </div>
 </section>
 
-
 <section class="statement">
 <p>OUR DESIGN PHILOSOPHY</p>
 <h2>Less, but better.<br>Simple, yet meaningful.</h2>
 </section>
 
-
 <section class="contact section" id="contact">
-
-<div class="section-label">03 / CONTACT US</div>
-
+<div class="section-label">04 / CONTACT US</div>
 <div class="contact-content">
-
 <p class="eyebrow">LET'S CREATE TOGETHER</p>
-
 <h2>Have a project<br>in mind?</h2>
-
 <p>Tell us about your ideas. Let's create something meaningful together.</p>
-
 <div class="contact-buttons">
-
 <a href="tel:+918195895373" class="main-btn">CALL US ↗</a>
-
-<a href="https://wa.me/918195895373?text=Hello%203K%20Design%20Studio%2C%20I%20am%20interested%20in%20your%20architecture%20services."
-class="whatsapp-btn" target="_blank" rel="noopener">
-WHATSAPP ↗
-</a>
-
+<a href="https://wa.me/918195895373?text=Hello%203K%20Design%20Studio%2C%20I%20am%20interested%20in%20your%20architecture%20services." class="whatsapp-btn" target="_blank" rel="noopener">WHATSAPP ↗</a>
+</div>
+<div class="contact-details">
+<p><strong>PHONE / WHATSAPP</strong><br>+91 81958 95373</p>
+<p><strong>STUDIO</strong><br>3K Design Studio</p>
 </div>
 </div>
 </section>
 
 </main>
 
-
-<a href="https://wa.me/918195895373?text=Hello%203K%20Design%20Studio%2C%20I%20want%20to%20discuss%20a%20project."
-class="floating-whatsapp"
-target="_blank"
-rel="noopener"
-aria-label="Chat on WhatsApp">
-WhatsApp ↗
-</a>
-
+<a href="https://wa.me/918195895373?text=Hello%203K%20Design%20Studio%2C%20I%20want%20to%20discuss%20a%20project." class="floating-whatsapp" target="_blank" rel="noopener">WhatsApp ↗</a>
 
 <footer class="footer">
 <a href="#home" class="logo">3K<span>.</span> DESIGN STUDIO</a>
@@ -180,8 +250,22 @@ WhatsApp ↗
 <p>© 2026 3K Design Studio. All rights reserved.</p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
+
+menuBtn.addEventListener('click', () => {
+nav.classList.toggle('active');
+menuBtn.textContent = nav.classList.contains('active') ? '✕' : '☰';
+});
+
+nav.querySelectorAll('a').forEach(link => {
+link.addEventListener('click', () => {
+nav.classList.remove('active');
+menuBtn.textContent = '☰';
+});
+});
+</script>
 
 </body>
 </html>
-
